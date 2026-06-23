@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Τεστ Ασφαλιστικού Πράκτορα</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="label">Πιστοποίηση γνώσεων</p>
+        <h1>Τεστ Ασφαλιστικού Πράκτορα</h1>
+      </div>
+      <button id="homeButton" class="ghost-button" type="button">Αρχική</button>
+    </header>
+
+    <main class="app-shell">
+      <section id="homeView" class="view">
+        <div class="intro">
+          <h2>Επιλέξτε τεστ</h2>
+          <p>Οι απαντήσεις και τα λάθη αποθηκεύονται μόνο σε αυτόν τον browser.</p>
+        </div>
+        <div id="testGrid" class="test-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="testView" class="view hidden">
+        <div class="test-topline">
+          <div>
+            <p id="testMeta" class="label"></p>
+            <h2 id="testTitle"></h2>
+          </div>
+          <div class="score-pill" id="answeredCount"></div>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+
+        <article class="question-panel">
+          <p id="questionCounter" class="label"></p>
+          <h3 id="questionText"></h3>
+          <form id="answersForm" class="answers"></form>
+        </article>
+
+        <div class="test-actions">
+          <button id="prevButton" class="secondary-button" type="button">Προηγούμενη</button>
+          <button id="nextButton" class="secondary-button" type="button">Επόμενη</button>
+          <button id="submitButton" class="primary-button" type="button">Ολοκλήρωση</button>
+        </div>
+      </section>
+
+      <section id="resultView" class="view hidden">
+        <div class="result-summary">
+          <p class="label">Αποτέλεσμα</p>
+          <h2 id="resultTitle"></h2>
+          <p id="resultScore" class="result-score"></p>
+          <p id="mistakeInfo" class="muted"></p>
+        </div>
+
+        <div class="result-actions">
+          <button id="retryButton" class="primary-button" type="button">Ξανά το ίδιο τεστ</button>
+          <button id="mistakeButton" class="secondary-button" type="button">Τεστ λαθών</button>
+          <button id="clearMistakesButton" class="ghost-button danger" type="button">Καθαρισμός λαθών</button>
+        </div>
+
+        <div id="wrongList" class="wrong-list"></div>
+      </section>
+    </main>
+
+    <script src="data/questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
